@@ -14,5 +14,5 @@ RUN make clean && make all
 # Генерация документации
 RUN doxygen Doxyfile || true
 
-# Запуск тестов по умолчанию
-CMD ["./test_app"]
+# Запуск тестов и матрицы по умолчанию
+CMD ["./matrix_app"]
