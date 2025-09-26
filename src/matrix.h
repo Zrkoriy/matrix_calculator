@@ -4,105 +4,105 @@
 #include <cstddef>
 
 /**
- * @brief Basic Matrix structure
+ * @brief Базовая структура Матрица
  */
 typedef struct {
-    double** data;    ///< pointer to rows (each row is a double[])
-    int rows;         ///< number of rows
-    int cols;         ///< number of columns
+    double** data;    ///< указатель на строки (каждая строка — массив double[])
+    int rows;         ///< количество строк
+    int cols;         ///< количество столбцов
 } Matrix;
 
 /**
- * @brief Create a rows x cols matrix with all elements initialized to 0.
+ * @brief Создать матрицу размером rows x cols со всеми элементами, инициализированными 0.
  *
- * @param rows number of rows (must be > 0)
- * @param cols number of columns (must be > 0)
- * @return Matrix newly allocated matrix
- * @throws std::invalid_argument if rows <= 0 or cols <= 0
- * @throws std::bad_alloc on memory allocation failure
+ * @param rows количество строк (должно быть > 0)
+ * @param cols количество столбцов (должно быть > 0)
+ * @return Matrix — вновь созданная матрица
+ * @throws std::invalid_argument если rows <= 0 или cols <= 0
+ * @throws std::bad_alloc при ошибке выделения памяти
  */
 Matrix create_matrix(int rows, int cols);
 
 /**
- * @brief Free memory used by matrix and reset its fields.
+ * @brief Освободить память, используемую матрицей, и обнулить её поля.
  *
- * @param m matrix to free (by reference — after call m.data == nullptr, m.rows==0, m.cols==0)
+ * @param m матрица для освобождения (по ссылке — после вызова m.data == nullptr, m.rows==0, m.cols==0)
  */
 void free_matrix(Matrix &m);
 
 /**
- * @brief Create matrix from 1D array (row-major)
+ * @brief Создать матрицу из одномерного массива (в построчном порядке)
  *
- * @param data pointer to contiguous double array (size >= rows*cols)
- * @param rows number of rows
- * @param cols number of cols
- * @return Matrix filled with values from data
+ * @param data указатель на массив double (размер >= rows*cols)
+ * @param rows количество строк
+ * @param cols количество столбцов
+ * @return Matrix, заполненная значениями из массива
  */
 Matrix matrix_from_array(double* data, int rows, int cols);
 
 /**
- * @brief Print matrix to stdout in human-readable form.
+ * @brief Вывести матрицу в stdout в удобочитаемом виде.
  *
- * @param m matrix to print
+ * @param m матрица для вывода
  */
 void print_matrix(const Matrix &m);
 
 /**
- * @brief Add two matrices (element-wise)
+ * @brief Сложение двух матриц (покомпонентно)
  *
- * @param a first matrix
- * @param b second matrix
- * @return Matrix result (newly allocated)
- * @throws std::invalid_argument if dimensions mismatch or matrices invalid
+ * @param a первая матрица
+ * @param b вторая матрица
+ * @return Matrix результат (новая матрица)
+ * @throws std::invalid_argument если размеры не совпадают или матрицы некорректны
  */
 Matrix matrix_add(const Matrix &a, const Matrix &b);
 
 /**
- * @brief Multiply two matrices (matrix multiplication)
+ * @brief Умножение двух матриц (матричное произведение)
  *
- * @param a left matrix (M x N)
- * @param b right matrix (N x K)
- * @return Matrix result (M x K)
- * @throws std::invalid_argument if a.cols != b.rows or invalid matrices
+ * @param a левая матрица (M x N)
+ * @param b правая матрица (N x K)
+ * @return Matrix результат (M x K)
+ * @throws std::invalid_argument если a.cols != b.rows или матрицы некорректны
  */
 Matrix matrix_multiply(const Matrix &a, const Matrix &b);
 
 /**
- * @brief Transpose matrix
+ * @brief Транспонировать матрицу
  *
- * @param m input matrix
- * @return Matrix transposed (cols x rows)
- * @throws std::invalid_argument if matrix invalid
+ * @param m исходная матрица
+ * @return Matrix транспонированная матрица (cols x rows)
+ * @throws std::invalid_argument если матрица некорректна
  */
 Matrix matrix_transpose(const Matrix &m);
 
 /**
- * @brief Compute determinant of a square matrix (Gaussian elimination)
+ * @brief Вычислить определитель квадратной матрицы (метод Гаусса)
  *
- * @param m square matrix
- * @return determinant as double
- * @throws std::invalid_argument if matrix not square or invalid
+ * @param m квадратная матрица
+ * @return double — значение определителя
+ * @throws std::invalid_argument если матрица не квадратная или некорректна
  */
 double matrix_determinant(const Matrix &m);
 
 /**
- * @brief Compute inverse of a square matrix (Gauss-Jordan)
+ * @brief Вычислить обратную матрицу (метод Гаусса-Жордана)
  *
- * @param m square matrix
- * @return Matrix inverse
- * @throws std::invalid_argument if matrix not square or invalid
- * @throws std::runtime_error if matrix is singular (non-invertible)
+ * @param m квадратная матрица
+ * @return Matrix обратная матрица
+ * @throws std::invalid_argument если матрица не квадратная или некорректна
+ * @throws std::runtime_error если матрица вырождена (необратима)
  */
 Matrix matrix_inverse(const Matrix &m);
 
 /**
- * @brief Compute sum of all elements in the matrix.
+ * @brief Вычислить сумму всех элементов матрицы.
  *
- * Additional (individual) task #1.
+ * Дополнительное (индивидуальное) задание №1.
  *
- * @param m matrix
- * @return sum of elements
- * @throws std::invalid_argument if matrix invalid (nullptr data or non-positive dims)
+ * @param m матрица
+ * @return double сумма элементов
+ * @throws std::invalid_argument если матрица некорректна (nullptr или размеры ≤ 0)
  */
 double matrix_sum(const Matrix &m);
 
