@@ -1,0 +1,40 @@
+# Compiled files
+*.o
+*.a
+*.so
+*.dll
+*.exe
+
+# Executables
+matrix_app
+test_app
+app
+
+# Build directories
+build/
+bin/
+dist/
+
+# Documentation
+docs/html/
+docs/latex/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Docker
+.dockerignore
